@@ -809,11 +809,16 @@ def api_admin_students():
 
 # ═══════════════════════════════════════════════════════
 if __name__ == '__main__':
+    import os
+
     init_db()
+
     print('=' * 55)
     print('  ComplaintSense AI — Global Academy of Technology')
     print('=' * 55)
-    print('  Student portal : http://127.0.0.1:5000')
-    print('  Admin portal   : http://127.0.0.1:5000/admin/login')
+    print('  Student portal : http://0.0.0.0:5000')
+    print('  Admin portal   : http://0.0.0.0:5000/admin/login')
     print('=' * 55)
-    app.run(debug=True, port=5000)
+
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port)
